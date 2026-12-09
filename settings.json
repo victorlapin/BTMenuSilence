@@ -1,0 +1,13 @@
+{
+  "SilenceMainMenu": true,
+  "SilencePopupVO": true,
+  "SilenceCharHoverGlow": true,
+  "HideBanners": true,
+  "SuspendAudioOnQuit": true,
+  "FastTurnDelay": true,
+  "TurnDelaySeconds": 0.5,
+  "DisableAnalytics": true,
+  "GuardMaplessContractIntel": true,
+  "LabDisabledDump": true,
+  "HealVehicleLabSlots": true
+}
