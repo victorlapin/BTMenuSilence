@@ -27,16 +27,19 @@ feature is a single toggle in `settings.json`, all on by default.
   `AK::SoundEngine::ClearBanks` frees banks while the native mixer thread is still
   mixing (AkSoundEngine.dll +0x47690).
 
+**Compatibility fixes**
+- **Mapless contract intel** — CustomUnits' intel widget loads map metadata for every
+  listed contract and NREs on mapless travel contracts (WarTechIIC hire contracts,
+  vanilla milestones). The guard skips the minimap sprite for contracts without a map.
+  No-op when CustomUnits is absent (`OptionallyDependsOn`). Works on both retail and
+  UCU — the widget crashes wherever such contracts are listed, engine-independent.
+
 **UCU (Unity 6) compatibility shims**
 - **Legacy particle colors** — CustomAmmoCategories tints projectile tracers through a
   legacy particle shader property that no longer exists after the engine migration;
   every colored shot logged a Material color-property error (`_ColorBB`, later `_Color`
   after UCU's own fix attempt) while the color was not applied anyway. The guard makes
   the exact broken case silent. Retail is never patched (version-gated).
-- **Mapless contract intel** — CustomUnits' intel widget loads map metadata for every
-  listed contract and NREs on mapless travel contracts (WarTechIIC hire contracts,
-  vanilla milestones). The guard skips the minimap sprite for contracts without a map.
-  No-op when CustomUnits is absent (`OptionallyDependsOn`).
 - **Vehicle-lab slot healer** — after viewing a vehicle loadout (LewdableTanks
   fake-vehicles), the next 'Mech's location widgets come back from the pool with all
   inner components still disabled from parking — layout groups, tweens, renderers —
