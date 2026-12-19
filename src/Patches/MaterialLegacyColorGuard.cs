@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BTMenuSilence.Patches
 {
     /// <summary>
-    /// UCU (Unity 6) compatibility: CustomAmmoCategories tints projectile
+    /// UCU (Unity 6/7 port) compatibility: CustomAmmoCategories tints projectile
     /// tracers by writing a color property into the legacy particle material
     /// (Default-Particle, 'Legacy Shaders/Particles/Alpha Blended
     /// Premultiply'). After the engine migration the material instance
@@ -18,7 +18,9 @@ namespace BTMenuSilence.Patches
     /// The guard makes the exact broken case a no-op (setColor) / clear
     /// (getColor — same as the native fallback) and leaves every other
     /// property and every working engine untouched. Retail (2018.4) is not
-    /// patched at all: Prepare() gates on the Unity 6000.x version string.
+    /// patched at all: Prepare() gates on "anything but retail" — UCU moved
+    /// 6000 → 7000.x within weeks, and chasing each version string left the
+    /// guard silently dead on the Unity 7 beta (field note 19.12).
     /// </summary>
     [HarmonyPatch(typeof(Material), nameof(Material.SetColor),
         new[] { typeof(string), typeof(Color) })]
@@ -27,7 +29,7 @@ namespace BTMenuSilence.Patches
         public static bool Prepare()
         {
             return Core.Settings?.SuppressLegacyColorSpam == true
-                && Application.unityVersion.StartsWith("6000");
+                && !Application.unityVersion.StartsWith("2018");
         }
 
         public static bool Prefix(Material __instance, string name)
@@ -47,7 +49,7 @@ namespace BTMenuSilence.Patches
         public static bool Prepare()
         {
             return Core.Settings?.SuppressLegacyColorSpam == true
-                && Application.unityVersion.StartsWith("6000");
+                && !Application.unityVersion.StartsWith("2018");
         }
 
         public static bool Prefix(Material __instance, string name, ref Color __result)

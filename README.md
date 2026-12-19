@@ -34,7 +34,7 @@ feature is a single toggle in `settings.json`, all on by default.
   No-op when CustomUnits is absent (`OptionallyDependsOn`). Works on both retail and
   UCU — the widget crashes wherever such contracts are listed, engine-independent.
 
-**UCU (Unity 6) compatibility shims**
+**UCU (Unity 6/7 port) compatibility shims**
 - **Legacy particle colors** — CustomAmmoCategories tints projectile tracers through a
   legacy particle shader property that no longer exists after the engine migration;
   every colored shot logged a Material color-property error (`_ColorBB`, later `_Color`
@@ -83,5 +83,5 @@ feature is a single toggle in `settings.json`, all on by default.
 - [ModTek](https://github.com/BattletechModders/ModTek)
 - The UCU shims apply wherever the relevant mods are present; everything else works on
   both retail (2018.4) and [UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU)
-  (Unity 6). Retail is never touched by the UCU-only guards.
+  (Unity 6 and the Unity 7 beta alike — the version gate is "anything but retail 2018.x"). Retail is never touched by the UCU-only guards.
 

@@ -133,7 +133,7 @@ namespace BTMenuSilence
         /// not be produced anyway). No-op when CustomUnits is absent.</summary>
         public bool GuardMaplessContractIntel = true;
 
-        /// <summary>UCU (Unity 6) only: CustomAmmoCategories tints projectile
+        /// <summary>UCU (Unity 6/7 port) only: CustomAmmoCategories tints projectile
         /// tracers through a legacy particle shader property that no longer
         /// exists after the engine migration — every colored shot logged a
         /// Material color-property error ("_ColorBB", later "_Color" after
