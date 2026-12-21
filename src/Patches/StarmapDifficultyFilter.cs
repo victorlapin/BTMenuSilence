@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection.Emit;
+using System.Reflection;
 using BattleTech.UI;
 using BattleTech.UI.TMProWrapper;
 using HarmonyLib;
@@ -16,10 +16,12 @@ namespace BTMenuSilence.Patches
     /// (DropCostsEnhanced, diffMode System, maxDifficulty 20) a quarter of
     /// the systems sit at difficulty 11–20 and the filter cannot reach them.
     ///
-    /// Entry labels switch from skull halves to the raw difficulty value —
-    /// the same number the DCE rung widgets show on map callouts and the
-    /// system view (the vanilla label showed half of what the filter really
-    /// compared against: dropdown index == normalized difficulty).
+    /// Two patches: this one replaces the dropdown entries (1..max, labeled
+    /// with the raw difficulty value — the same number the DCE rung widgets
+    /// show on map callouts and the system view; the vanilla label showed
+    /// half of what the filter really compared against, since dropdown index
+    /// == normalized difficulty), and SGNavigationScreen_DifficultyFilterCap
+    /// re-routes extended selections past the vanilla cap.
     ///
     /// Rows 11+ require a difficulty mod that also extends the skull widget
     /// rendering (DCE patches SGDifficultyIndicatorWidget.SetDifficulty with
@@ -28,7 +30,7 @@ namespace BTMenuSilence.Patches
     /// throws. The check runs at screen-build time, not in Prepare: ModTek
     /// mod init order is undefined, so an early type probe could miss a mod
     /// that simply has not loaded yet. Without the extender the dropdown
-    /// falls back to the vanilla entries; the raised handler cap is then
+    /// falls back to the vanilla entries; the extended handler range is then
     /// unreachable and harmless.
     ///
     /// Values above 10 only match systems in career mode: campaign
@@ -76,24 +78,39 @@ namespace BTMenuSilence.Patches
     {
         public static bool Prepare() => StarmapDifficultyFilter.Active;
 
-        /// <summary>`if (index < 0 || index > 10) return;` — swap the single
-        /// embedded ldc 10 for the configured max (the only ldc.i4.s 10 in
-        /// the method; -1 and 0 load through different opcodes).</summary>
-        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static readonly MethodInfo CreateDifficultyCallouts =
+            AccessTools.Method(typeof(SGNavigationScreen), "CreateDifficultyCallouts", new[] { typeof(int) });
+        private static readonly MethodInfo RefreshSystemIndicators =
+            AccessTools.Method(typeof(SGNavigationScreen), "RefreshSystemIndicators", Type.EmptyTypes);
+
+        /// <summary>Handles the extended range only (11..max); indexes 0–10
+        /// fall through to the untouched vanilla body. The vanilla handler
+        /// early-returns on `index &lt; 0 || index &gt; 10`, and raising that
+        /// cap by IL patching is not portable: retail emits
+        /// `ldarg.1; ldc.i4.s 10; ble.s`, while the UCU7 rebuild rewrites the
+        /// check into an unsigned range idiom (`brfalse` for 0, then
+        /// `(index-1) &lt;=u ldc.i4.s 9`) — there is no ldc 10 to match at all
+        /// (field session 21.12: transpiler silently matched nothing). So the
+        /// prefix re-routes extended indexes into the same private methods the
+        /// vanilla body calls — CreateDifficultyCallouts clears the previous
+        /// callouts itself, and method names are identical in both builds.</summary>
+        public static bool Prefix(SGNavigationScreen __instance, int index)
         {
-            var patched = false;
-            foreach (var instruction in instructions)
+            if (index <= 10 || index > Core.Settings.DifficultyFilterMax)
             {
-                if (!patched && instruction.opcode == OpCodes.Ldc_I4_S && instruction.operand is sbyte b && b == 10)
-                {
-                    instruction.opcode = OpCodes.Ldc_I4;
-                    instruction.operand = Core.Settings.DifficultyFilterMax;
-                    patched = true;
-                }
-                yield return instruction;
+                return true; // vanilla range — run the original body
             }
-            if (!patched)
-                Core.LogWarning("[DifficultyFilter] cap instruction not found — OnDifficultySelectionChanged left at vanilla 10");
+
+            try
+            {
+                CreateDifficultyCallouts?.Invoke(__instance, new object[] { index });
+                RefreshSystemIndicators?.Invoke(__instance, null);
+            }
+            catch (Exception e)
+            {
+                Core.LogWarning($"[DifficultyFilter] extended selection {index} failed: {e.Message}");
+            }
+            return false;
         }
     }
 }
