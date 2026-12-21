@@ -9,5 +9,6 @@
   "DisableAnalytics": true,
   "GuardMaplessContractIntel": true,
   "LabDisabledDump": true,
-  "HealVehicleLabSlots": true
+  "HealVehicleLabSlots": true,
+  "DifficultyFilterMax": 10
 }

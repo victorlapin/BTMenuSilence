@@ -5,7 +5,7 @@ using HarmonyLib;
 using HBS.Logging;
 using Newtonsoft.Json;
 
-[assembly: AssemblyVersion("1.7.2")]
+[assembly: AssemblyVersion("1.8.0")]
 
 namespace BTMenuSilence
 {
@@ -42,7 +42,8 @@ namespace BTMenuSilence
                     $"hide banners: {Settings.HideBanners}, quit audio guard: {Settings.SuspendAudioOnQuit}, " +
                     $"fast turn: {Settings.FastTurnDelay} ({Settings.TurnDelaySeconds}s), " +
                     $"no analytics: {Settings.DisableAnalytics}, " +
-                    $"mapless intel guard: {Settings.GuardMaplessContractIntel})");
+                    $"mapless intel guard: {Settings.GuardMaplessContractIntel}, " +
+                    $"difficulty filter max: {Settings.DifficultyFilterMax})");
         }
 
         internal static string VersionString => Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
@@ -156,5 +157,14 @@ namespace BTMenuSilence
         /// LoadMech and rebuilds the layouts. No-op for healthy opens (zero
         /// disabled components there).</summary>
         public bool HealVehicleLabSlots = true;
+
+        /// <summary>Max difficulty offered by the star map's difficulty
+        /// filter dropdown. 10 (game default) leaves the vanilla entries and
+        /// handler untouched. Higher values extend both to the DCE difficulty
+        /// scale and need DropCostsEnhanced (rung widget rendering, maxDifficulty
+        /// >= this value); without it the mod falls back to the vanilla
+        /// entries. Career mode only: campaign difficulty is clamped to 10 by
+        /// the game, so entries above it would never match a system.</summary>
+        public int DifficultyFilterMax = 10;
     }
 }

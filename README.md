@@ -20,6 +20,16 @@ feature is a single toggle in `settings.json`, all on by default.
   (configurable in seconds; the slow-fill progress bar is hidden with it).
 - **No analytics** — disables HBS telemetry and the internet-connectivity probe
   (ported from BetterPerformance).
+- **Starmap difficulty filter** (`DifficultyFilterMax`) — the star map's difficulty
+  filter dropdown is hardcoded to 10 entries labeled with skull halves, while a
+  DCE-scaled map ([DropCostsEnhanced](https://github.com/wmtorode/DropCostsEnhanced),
+  diffMode System, maxDifficulty 20) puts a quarter of its systems at difficulty 11–20,
+  unreachable by the filter. Setting the max above 10 extends both the entries and the
+  selection-handler cap to the DCE scale, relabeling entries with the raw difficulty
+  value (the number the DCE rung widgets show; the vanilla label displayed half of it).
+  Needs DropCostsEnhanced for the row rendering — without it the mod falls back to the
+  vanilla entries. Career mode only: campaign difficulty is clamped to 10 by the game,
+  so entries above it would never match. Default 10 = vanilla behavior, patch off.
 
 **Stability**
 - **Quit audio guard** — on application quit, stops all Wwise events and suspends the
@@ -66,7 +76,8 @@ feature is a single toggle in `settings.json`, all on by default.
   "SuppressLegacyColorSpam": true,  // UCU: silence CAC tracer color errors
   "GuardMaplessContractIntel": true,// UCU: no intel minimap for mapless contracts
   "LabDisabledDump": true,          // UCU: MechLab disabled-component dump (debug)
-  "HealVehicleLabSlots": true       // UCU: heal pooled lab widgets after vehicle pass
+  "HealVehicleLabSlots": true,      // UCU: heal pooled lab widgets after vehicle pass
+  "DifficultyFilterMax": 10         // starmap difficulty filter max (10 = vanilla)
 }
 ```
 
