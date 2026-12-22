@@ -38,6 +38,14 @@ feature is a single toggle in `settings.json`, all on by default.
   mixing (AkSoundEngine.dll +0x47690).
 
 **Compatibility fixes**
+- **Planet tag sync** (`SyncPlanetTagsFromDefs`) — star system tags are serialized into
+  the campaign save (the system object rides along the shops/pilots reference graph), so
+  `starsystemdef` tag edits never reach an existing career — the save restores its own
+  snapshot at every load, and the only way to see the change was starting over. On save
+  load every def tag missing from a system is added back. Additive only — runtime-owned
+  tags (WarTechIIC control/contract markers) are never touched, and tag removals in defs
+  deliberately do not apply (a removed-in-def tag is indistinguishable from a
+  runtime-added one).
 - **Mapless contract intel** — CustomUnits' intel widget loads map metadata for every
   listed contract and NREs on mapless travel contracts (WarTechIIC hire contracts,
   vanilla milestones). The guard skips the minimap sprite for contracts without a map.
@@ -77,7 +85,8 @@ feature is a single toggle in `settings.json`, all on by default.
   "GuardMaplessContractIntel": true,// UCU: no intel minimap for mapless contracts
   "LabDisabledDump": true,          // UCU: MechLab disabled-component dump (debug)
   "HealVehicleLabSlots": true,      // UCU: heal pooled lab widgets after vehicle pass
-  "DifficultyFilterMax": 10         // starmap difficulty filter max (10 = vanilla)
+  "DifficultyFilterMax": 10,        // starmap difficulty filter max (10 = vanilla)
+  "SyncPlanetTagsFromDefs": true    // re-sync starsystemdef tags into loaded saves
 }
 ```
 

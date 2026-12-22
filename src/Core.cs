@@ -43,7 +43,8 @@ namespace BTMenuSilence
                     $"fast turn: {Settings.FastTurnDelay} ({Settings.TurnDelaySeconds}s), " +
                     $"no analytics: {Settings.DisableAnalytics}, " +
                     $"mapless intel guard: {Settings.GuardMaplessContractIntel}, " +
-                    $"difficulty filter max: {Settings.DifficultyFilterMax})");
+                    $"difficulty filter max: {Settings.DifficultyFilterMax}, " +
+                    $"planet tag sync: {Settings.SyncPlanetTagsFromDefs})");
         }
 
         internal static string VersionString => Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
@@ -166,5 +167,14 @@ namespace BTMenuSilence
         /// entries. Career mode only: campaign difficulty is clamped to 10 by
         /// the game, so entries above it would never match a system.</summary>
         public int DifficultyFilterMax = 10;
+
+        /// <summary>Star system tags are serialized with the campaign save,
+        /// so starsystemdef tag edits never reach an existing career — the
+        /// save restores its own snapshot at every load. true re-syncs defs
+        /// into the loaded systems at Rehydrate: every def tag missing from a
+        /// system is added. Additive only — runtime tags (WarTechIIC control
+        /// markers) are never touched, and tag removals in defs deliberately
+        /// do not apply.</summary>
+        public bool SyncPlanetTagsFromDefs = true;
     }
 }

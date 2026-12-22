@@ -10,5 +10,6 @@
   "GuardMaplessContractIntel": true,
   "LabDisabledDump": true,
   "HealVehicleLabSlots": true,
-  "DifficultyFilterMax": 10
+  "DifficultyFilterMax": 10,
+  "SyncPlanetTagsFromDefs": true
 }
