@@ -5,7 +5,7 @@ using HarmonyLib;
 using HBS.Logging;
 using Newtonsoft.Json;
 
-[assembly: AssemblyVersion("1.8.0")]
+[assembly: AssemblyVersion("1.8.1")]
 
 namespace BTMenuSilence
 {
