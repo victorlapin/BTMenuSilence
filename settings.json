@@ -8,8 +8,6 @@
   "TurnDelaySeconds": 0.5,
   "DisableAnalytics": true,
   "GuardMaplessContractIntel": true,
-  "LabDisabledDump": true,
-  "HealVehicleLabSlots": true,
   "DifficultyFilterMax": 10,
   "SyncPlanetTagsFromDefs": true
 }

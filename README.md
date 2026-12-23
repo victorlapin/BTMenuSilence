@@ -52,22 +52,9 @@ feature is a single toggle in `settings.json`, all on by default.
   No-op when CustomUnits is absent (`OptionallyDependsOn`). Works on both retail and
   UCU — the widget crashes wherever such contracts are listed, engine-independent.
 
-**UCU (Unity 6/7 port) compatibility shims**
-- **Legacy particle colors** — CustomAmmoCategories tints projectile tracers through a
-  legacy particle shader property that no longer exists after the engine migration;
-  every colored shot logged a Material color-property error (`_ColorBB`, later `_Color`
-  after UCU's own fix attempt) while the color was not applied anyway. The guard makes
-  the exact broken case silent. Retail is never patched (version-gated).
-- **Vehicle-lab slot healer** — after viewing a vehicle loadout (LewdableTanks
-  fake-vehicles), the next 'Mech's location widgets come back from the pool with all
-  inner components still disabled from parking — layout groups, tweens, renderers —
-  and render as empty slots and collapsed armor columns (1400+ components vs 16 in a
-  healthy open; retail on the same save is clean). The healer re-enables every disabled
-  component under each location widget at `LoadMech`, with a short polling window for
-  asynchronously filled slots and self-disabling tweens.
-- **Lab diagnostics** (`LabDisabledDump`) — logs every disabled component (and a
-  slot-cell census) in the MechLab at debug level; written to diagnose the bug above,
-  kept for regressions.
+> UCU compatibility shims (legacy particle-color silencer, vehicle-lab slot healer,
+> lab diagnostics) were removed in v1.8.2 — upstream UCU fixed the underlying
+> particle-shader mapping and MechLab widget pooling bugs.
 
 ## Settings (`settings.json`)
 
@@ -81,10 +68,7 @@ feature is a single toggle in `settings.json`, all on by default.
   "FastTurnDelay": true,            // shorten the inter-turn combat pause
   "TurnDelaySeconds": 0.5,          // the new delay (game default: 1.5)
   "DisableAnalytics": true,         // no HBS telemetry / connectivity probe
-  "SuppressLegacyColorSpam": true,  // UCU: silence CAC tracer color errors
   "GuardMaplessContractIntel": true,// UCU: no intel minimap for mapless contracts
-  "LabDisabledDump": true,          // UCU: MechLab disabled-component dump (debug)
-  "HealVehicleLabSlots": true,      // UCU: heal pooled lab widgets after vehicle pass
   "DifficultyFilterMax": 10,        // starmap difficulty filter max (10 = vanilla)
   "SyncPlanetTagsFromDefs": true    // re-sync starsystemdef tags into loaded saves
 }
@@ -101,7 +85,7 @@ feature is a single toggle in `settings.json`, all on by default.
 ## Requirements
 
 - [ModTek](https://github.com/BattletechModders/ModTek)
-- The UCU shims apply wherever the relevant mods are present; everything else works on
-  both retail (2018.4) and [UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU)
-  (Unity 6 and the Unity 7 beta alike — the version gate is "anything but retail 2018.x"). Retail is never touched by the UCU-only guards.
+- Everything works on both retail (2018.4) and
+  [UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU)
+  (Unity 6 and the Unity 7 beta alike).
 

@@ -135,30 +135,6 @@ namespace BTMenuSilence
         /// not be produced anyway). No-op when CustomUnits is absent.</summary>
         public bool GuardMaplessContractIntel = true;
 
-        /// <summary>UCU (Unity 6/7 port) only: CustomAmmoCategories tints projectile
-        /// tracers through a legacy particle shader property that no longer
-        /// exists after the engine migration — every colored shot logged a
-        /// Material color-property error ("_ColorBB", later "_Color" after
-        /// UCU's own fix attempt) while the color was not applied anyway.
-        /// true makes those exact cases silent. Retail is never patched.</summary>
-        public bool SuppressLegacyColorSpam = true;
-
-        /// <summary>Diagnostics for the UCU "empty MechLab slots after a
-        /// vehicle loadout" bug: logs every disabled component in the location
-        /// widgets when the MechLab initializes a unit. Run the vehicle→mech
-        /// repro once and read the dump — it is the exact kill list a healer
-        /// needs.</summary>
-        public bool LabDisabledDump = true;
-
-        /// <summary>UCU fix for the same bug: after a vehicle loadout, the
-        /// next 'Mech's slot elements come out of the pool with their layout
-        /// groups, tweens and renderers still disabled (park state) — lists
-        /// render collapsed/empty while tonnage counts the items. true
-        /// re-enables every disabled component under the slot containers at
-        /// LoadMech and rebuilds the layouts. No-op for healthy opens (zero
-        /// disabled components there).</summary>
-        public bool HealVehicleLabSlots = true;
-
         /// <summary>Max difficulty offered by the star map's difficulty
         /// filter dropdown. 10 (game default) leaves the vanilla entries and
         /// handler untouched. Higher values extend both to the DCE difficulty
